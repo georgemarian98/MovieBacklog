@@ -15,8 +15,6 @@ case $ARCH in
         ;;
 esac
 
-CONFIG_PATH="$HOME/.docker_service_config"
-
 export APP_ARCH
-export CONFIG_PATH
+export CONFIG_PATH="$HOME/.docker_service_config"
 docker compose build
