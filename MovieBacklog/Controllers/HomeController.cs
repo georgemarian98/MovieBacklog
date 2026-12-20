@@ -203,7 +203,7 @@ namespace MovieBacklog.Controllers
 
         private List<SearchedMediaRecord> ImdbApiCall(string title)
         {
-            var client = new RestClient($"https://imdb8.p.rapidapi.com/title/find?q={title}");
+            var client = new RestClient($"https://imdb8.p.rapidapi.com/auto-complete?q={title}");
             var request = new RestRequest();
             request.AddHeader("x-rapidapi-host", "imdb8.p.rapidapi.com");
             request.AddHeader("x-rapidapi-key", System.Environment.GetEnvironmentVariable("RAPIDAPI_KEY"));
@@ -217,24 +217,24 @@ namespace MovieBacklog.Controllers
         private List<SearchedMediaRecord> CreateMediaRecordsFromJson(string jsonContent)
         {
             var json = JObject.Parse(jsonContent);
-            var data = json["results"];
+            var data = json["d"];
 
             return data.Select(CreateNewSearchedMediaRecord).Where(el => el != null).ToList();
         }
 
         private SearchedMediaRecord CreateNewSearchedMediaRecord(JToken item)
         {
-            if (item["image"] == null)
+            if (item["i"] == null)
             {
                 return null;
             }
 
-            int year = item.Value<int>("year");
-            string title = item.Value<string>("title");
-            string imdbUrl = "https://www.imdb.com" + item.Value<string>("id");
-            string thumbnailUrl = item["image"].Value<string>("url");
-            bool isMovie = item.Value<string>("titleType") == "movie";
-            string titleType = item.Value<string>("titleType"); //TODO: Keep track for each media type
+            int year = item.Value<int>("y");
+            string title = item.Value<string>("l");
+            string imdbUrl = "https://www.imdb.com/title/" + item.Value<string>("id");
+            string thumbnailUrl = item["i"].Value<string>("imageUrl");
+            bool isMovie = item.Value<string>("qid") == "movie";
+            string titleType = item.Value<string>("qid"); //TODO: Keep track for each media type
 
             SearchedMediaRecord newSearchedMediaRecord = new SearchedMediaRecord
             { 
