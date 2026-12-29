@@ -154,7 +154,7 @@ namespace MovieBacklog.Controllers
             }
 
             string thumbnailUrl = jsonObject["data"]["title"]["primaryImage"].Value<string>("url");
-            record.Image = ImageTools.DownloadImage(thumbnailUrl);
+            record.Image = ImageTools.ResizeImage(ImageTools.DownloadImage(thumbnailUrl));
             if (!mediaRecordService.UpdateMediaRecord(record))
             {
                 throw new System.Exception("Failed to update media record.");

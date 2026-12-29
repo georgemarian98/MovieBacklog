@@ -3,20 +3,37 @@
 
 // Write your JavaScript code.
 
-const usersList = document.getElementById("usersList")
+const userSelectors = document.querySelectorAll(".user-select");
+const mobileMenuToggle = document.querySelector(".mobile-menu-toggle");
+const mobileMenu = document.getElementById("mobileMenu");
 
-$.ajax({
-    url: "/Home/CurrentUser",
-    method: "GET",
-    success: function (result) {
-        usersList.value = result;
-        console.log("Change user to ", result)
-    }
-})
+if (mobileMenuToggle && mobileMenu) {
+    mobileMenuToggle.addEventListener("click", function () {
+        const isOpen = mobileMenu.classList.toggle("is-open");
+        mobileMenuToggle.setAttribute("aria-expanded", isOpen.toString());
+        mobileMenuToggle.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
+    });
+}
 
-usersList.onchange = function () {
-    var value = usersList.value;
-    changeUser(value);
+if (userSelectors.length > 0) {
+    $.ajax({
+        url: "/Home/CurrentUser",
+        method: "GET",
+        success: function (result) {
+            userSelectors.forEach(function (selector) {
+                selector.value = result;
+            });
+        },
+        error: function (xhr, status, error) {
+            console.error("Failed to load the current user.", error);
+        }
+    });
+
+    userSelectors.forEach(function (selector) {
+        selector.addEventListener("change", function () {
+            changeUser(selector.value);
+        });
+    });
 }
 
 function changeUser(user) {

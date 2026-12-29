@@ -7,22 +7,24 @@
     <script type="text/javascript" src="~/js/Index.js"></script>
 }
 
-<div class="mb-3">
-    <h2 class="mb-0">Movie List</h2>
-    <small class="text-muted">Your backlog</small>
+<div class="page-header">
+    <div>
+        <h1>Movies</h1>
+        <span class="page-subtitle">Your backlog</span>
+    </div>
 </div>
 
-<div class="row">
+<div class="row media-grid">
     @foreach (var movie in Model)
     {
-        <div class="col-6 col-sm-6 col-md-4 col-lg-3 mb-4">
-            <div class="card h-100">
+        <div class="col-6 col-sm-6 col-md-4 col-lg-3">
+            <div class="card h-100 media-card">
                 <img src="@Url.Action("Thumbnail", "Home", new { id = movie.Id })" alt="@movie.Title" class="card-img-top" loading="lazy" decoding="async" onerror="updateThumbnail(this, @movie.Id)" />
                 <div class="card-body d-flex flex-column">
                     <h5 class="card-title mb-1">@movie.Title</h5>
                     <p class="card-text text-muted mb-2">@movie.Year</p>
                     <div class="controls mt-auto">
-                        <a href="@movie.ImdbUrl" class="btn btn-sm btn-outline-primary" target="_blank" rel="noopener">IMDB</a>
+                        <a href="@movie.ImdbUrl" class="btn btn-sm btn-outline-primary" target="_blank" rel="noopener">IMDb ↗</a>
                         <button class="btn btn-sm btn-danger" onclick="deleteMediaRecord(@movie.Id)">Remove</button>
                     </div>
                 </div>

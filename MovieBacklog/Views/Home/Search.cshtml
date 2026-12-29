@@ -4,15 +4,17 @@
     <script src="~/js/Index.js" type="text/javascript"></script>
 }
 
-<div class="mb-3">
-    <h2 class="mb-0">Search Results</h2>
+<div class="page-header">
+    <div>
+        <h1>Search results</h1>
+    </div>
 </div>
 
-<div class="row">
+<div class="row media-grid">
     @foreach (var media in Model)
     {
-        <div class="col-6 col-sm-6 col-md-4 col-lg-3 mb-4">
-            <div class="card h-100">
+        <div class="col-6 col-sm-6 col-md-4 col-lg-3">
+            <div class="card h-100 media-card">
                 <img src="@media.ThumbnailUrl" alt="@media.Title" class="card-img-top" loading="lazy" decoding="async" />
                 <div class="card-body d-flex flex-column">
                     <h5 class="card-title mb-1">@media.Title</h5>
@@ -24,7 +26,7 @@
                     </p>
 
                     <div class="controls mt-auto">
-                        <a href="@media.ImdbUrl" class="btn btn-sm btn-outline-primary" target="_blank" rel="noopener">IMDB</a>
+                        <a href="@media.ImdbUrl" class="btn btn-sm btn-outline-primary" target="_blank" rel="noopener">IMDb ↗</a>
 
                         <!-- Use data-* attributes to avoid JS escaping problems and ensure boolean is emitted as lowercase -->
                         <button class="btn btn-sm btn-success"
