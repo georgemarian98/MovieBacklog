@@ -3,7 +3,8 @@
 services:
   moviebacklog:
     container_name: moviebacklog
-    image: moviebacklog_image
+    image: localhost/moviebacklog_image
+    pull_policy: never
     build:
       context: MovieBacklog
       args:
